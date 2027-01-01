@@ -828,10 +828,24 @@
             <div id="statusBar" class="status-bar">
                 <span id="statusText">⏳ Loading 1,60,722 results...</span>
             </div>
-            <div class="search-input-group">
-                <input type="number" id="rollInput" placeholder="Enter Roll No (e.g. 700014, 800377)" data-i18n-placeholder="searchPlaceholder" onkeypress="if(event.key==='Enter') searchRoll()">
-                <button class="btn-search" id="searchBtn" onclick="searchRoll()" data-i18n="searchBtn">Search</button>
+            <div class="search-input-group" style="margin-bottom:8px;">
+                <select id="resultType" class="inst-select" onchange="onResultTypeChange()">
+                    <option value="diploma">Diploma in Engineering</option>
+                    <option value="ssc">SSC (Vocational)</option>
+                    <option value="hscvocxi">HSC (Vocational) Class XI</option>
+                    <option value="hscvocfinal">HSC (Vocational) Final (XII)</option>
+                    <option value="bmtxi">HSC (BMT) Class XI</option>
+                    <option value="bmtfinal">HSC (BMT) Final (XII)</option>
+                    <option value="dcomxi">Diploma in Commerce Class XI</option>
+                    <option value="dcomfinal">Diploma in Commerce Final (XII)</option>
+                </select>
+                <select id="resultYear" class="inst-select" style="max-width:190px;"></select>
             </div>
+            <div class="search-input-group">
+                <input type="number" id="rollInput" placeholder="Enter Roll No (e.g. 700014, 800377)" data-i18n-placeholder="searchPlaceholder" onkeypress="if(event.key==='Enter') unifiedSearch()">
+                <button class="btn-search" id="searchBtn" onclick="unifiedSearch()" data-i18n="searchBtn">Search</button>
+            </div>
+            <div id="levelResultTop" style="margin-top:12px;"></div>
             <div id="recentRow" class="recent-row" style="display:none">
                 <span class="recent-label" data-i18n="recentLabel">Recent:</span>
                 <span id="recentChips" class="recent-chips"></span>
@@ -879,8 +893,6 @@
             <button class="tab-btn" data-tab="subj" onclick="showTab('subj')" data-i18n="tabSubj">📚 Subjects</button>
             <button class="tab-btn" data-tab="top" onclick="showTab('top')" data-i18n="tabTop">🏆 Toppers</button>
             <button class="tab-btn" data-tab="inst" onclick="showTab('inst')" data-i18n="tabInst">🏫 Institute</button>
-            <button class="tab-btn" data-tab="ssc" onclick="showTab('ssc')">🎓 SSC (Vocational)</button>
-            <button class="tab-btn" data-tab="hsc" onclick="showTab('hsc')">🎓 HSC (Vocational/BMT)</button>
         </div>
 
         <!-- CGPA Calculator -->
@@ -985,39 +997,6 @@
                     </select>
                 </div>
                 <div id="instResults" style="margin-top: 12px;"></div>
-            </div>
-        </div>
-
-        <!-- SSC Vocational -->
-        <div class="sem-card tab-panel" id="sscSection" style="margin-top: 14px;">
-            <div class="sem-card-header"><div class="sem-name">🎓 SSC (Vocational) Result 2026</div></div>
-            <div class="sem-card-body">
-                <div class="exam-date-row"><span>1,32,714 results • 2,749 institutes • Published 10 Aug 2026</span></div>
-                <div class="search-input-group" style="margin-top:8px;">
-                    <input type="number" id="sscRoll" placeholder="Enter SSC Roll No (e.g. 422164)" onkeypress="if(event.key==='Enter') levelSearch('ssc')">
-                    <button class="btn-search" onclick="levelSearch('ssc')">Search</button>
-                </div>
-                <div id="sscResult" style="margin-top:12px;"></div>
-            </div>
-        </div>
-
-        <!-- HSC Vocational / BMT -->
-        <div class="sem-card tab-panel" id="hscSection" style="margin-top: 14px;">
-            <div class="sem-card-header"><div class="sem-name">🎓 HSC (Vocational / BMT) Result 2026</div></div>
-            <div class="sem-card-body">
-                <div class="search-input-group" style="margin-bottom:8px;">
-                    <select id="hscLevel" class="inst-select">
-                        <option value="hscvocxi">HSC (Vocational) Class XI — 9,482 results (board challenge updated 15 Dec 2026)</option>
-                        <option value="hscvocfinal">HSC (Vocational) Final (XII) — 8,860 results (31 Oct 2026)</option>
-                        <option value="bmtfinal">HSC (BMT) Final (XII) — 99,551 results (31 Oct 2026)</option>
-                        <option value="bmtxirevised">HSC (BMT) Class XI — board challenge changed rolls only (15 Dec 2026)</option>
-                    </select>
-                </div>
-                <div class="search-input-group">
-                    <input type="number" id="hscRoll" placeholder="Enter HSC Roll No (e.g. 500265)" onkeypress="if(event.key==='Enter') levelSearch(document.getElementById('hscLevel').value)">
-                    <button class="btn-search" onclick="levelSearch(document.getElementById('hscLevel').value)">Search</button>
-                </div>
-                <div id="hscResult" style="margin-top:12px;"></div>
             </div>
         </div>
 
@@ -2807,7 +2786,7 @@
     });
 
     // ---------- Tab bar for tool sections ----------
-    const TABS = { calc: "cgpaCalculator", scale: "gradeScale", stats: "statsSection", subj: "subjSection", top: "topSection", inst: "instSection", ssc: "sscSection", hsc: "hscSection" };
+    const TABS = { calc: "cgpaCalculator", scale: "gradeScale", stats: "statsSection", subj: "subjSection", top: "topSection", inst: "instSection" };
     function showTab(name) {
         if (!TABS[name]) name = "calc";
         Object.keys(TABS).forEach(function (k) {
@@ -2850,7 +2829,26 @@
         } catch (e) { /* ignore bad URLs */ }
     })();
 
-    // ---------- SSC / HSC levels (lazy-loaded data) ----------
+    // ---------- Unified search: result type + year + roll ----------
+    const RESULT_YEARS = {
+        diploma: [["2026", "2026 (Aug–Sep exam)"]],
+        ssc: [2026,2025,2024,2023,2022,2021,2020],
+        hscvocxi: [2026,2025,2024,2021,2020],
+        hscvocfinal: [2026,2025,2024,2021,2020],
+        bmtxi: [2026,2025,2024,2021,2020],
+        bmtfinal: [2026,2025,2024,2021,2020],
+        dcomxi: [2025],
+        dcomfinal: [2025]
+    };
+    function onResultTypeChange() {
+        const type = document.getElementById("resultType").value;
+        const yearSel = document.getElementById("resultYear");
+        yearSel.innerHTML = RESULT_YEARS[type].map(function (y) {
+            return Array.isArray(y) ? '<option value="' + y[0] + '">' + y[1] + '</option>'
+                                    : '<option value="' + y + '">' + y + '</option>';
+        }).join("");
+        document.getElementById("levelResultTop").innerHTML = "";
+    }
     const LEVEL_CACHE = {};
     function loadScript(src) { return new Promise(function (res, rej) { const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
     async function loadLevel(name) {
@@ -2863,19 +2861,22 @@
         LEVEL_CACHE[name] = { meta: meta, db: db };
         return LEVEL_CACHE[name];
     }
-    async function levelSearch(name) {
-        const isSsc = name === "ssc";
-        const input = document.getElementById(isSsc ? "sscRoll" : "hscRoll");
-        const box = document.getElementById(isSsc ? "sscResult" : "hscResult");
-        const roll = (input.value || "").trim();
+    async function unifiedSearch() {
+        const type = document.getElementById("resultType").value;
+        const year = document.getElementById("resultYear").value;
+        const box = document.getElementById("levelResultTop");
+        if (type === "diploma") { box.innerHTML = ""; searchRoll(); return; }
+        const roll = (document.getElementById("rollInput").value || "").trim();
         if (!roll) { box.innerHTML = "<p>Please enter a roll number.</p>"; return; }
+        document.getElementById("resultWrapper").style.display = "none";
+        document.querySelectorAll(".extra-result-wrapper").forEach(function (el) { el.remove(); });
         box.innerHTML = "<p>Loading results…</p>";
         try {
-            const L = await loadLevel(name);
+            const L = await loadLevel(type + year);
             const r = L.db[roll];
-            if (!r) { box.innerHTML = "<p>❌ Roll <strong>" + roll + "</strong> not found in this level.</p>"; return; }
+            if (!r) { box.innerHTML = "<p>❌ Roll <strong>" + roll + "</strong> not found in " + year + ".</p>"; return; }
             const status = ["✅ Passed", "🟡 Promoted (failed in a few subjects)", "❌ Failed"][r[2]];
-            let html = "<div class=\"exam-date-row\"><span>Roll: <strong>" + roll + "</strong></span></div>"
+            let html = "<div class=\"exam-date-row\"><span>Roll: <strong>" + roll + "</strong> • " + year + "</span></div>"
                 + "<div class=\"exam-date-row\"><span>Status: <strong>" + status + "</strong></span></div>";
             if (r[3]) html += "<div class=\"exam-date-row\"><span>GPA: <strong>" + r[3] + "</strong> / 5.00</span></div>";
             if (r[4]) html += "<div class=\"exam-date-row\"><span>Failed subject code(s): <strong>" + r[4].split(";").join(", ") + "</strong></span></div>";
@@ -2885,6 +2886,7 @@
             box.innerHTML = html;
         } catch (e) { box.innerHTML = "<p>Could not load data. Please check your internet and try again.</p>"; }
     }
+    onResultTypeChange();
 </script>
 </body>
 </html>
