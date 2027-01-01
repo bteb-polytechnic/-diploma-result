@@ -192,13 +192,13 @@
             margin-bottom: 16px;
         }
         .roll-title {
-            font-size: 24px;
+            font-size: 34px;
             font-weight: 700;
             color: #1e293b;
             margin-bottom: 8px;
         }
         .meta-line {
-            font-size: 13px;
+            font-size: 16px;
             color: #64748b;
             font-weight: 500;
             display: flex;
@@ -209,7 +209,8 @@
             margin-bottom: 5px;
         }
         .inst-line {
-            font-size: 13.5px;
+            font-size: 17px;
+            line-height: 1.5;
             color: #475569;
             font-weight: 600;
             margin-top: 4px;
@@ -244,10 +245,10 @@
 
         /* Summary Banner (6 subject(s) yet to pass / Passed) */
         .summary-banner {
-            padding: 14px;
+            padding: 16px;
             border-radius: 10px;
             text-align: center;
-            font-size: 15px;
+            font-size: 19px;
             font-weight: 700;
             margin-bottom: 18px;
         }
@@ -278,7 +279,7 @@
             align-items: center;
         }
         .sem-name {
-            font-size: 15.5px;
+            font-size: 19px;
             font-weight: 700;
             color: #0f172a;
             display: flex;
@@ -290,7 +291,7 @@
         }
         .sem-status-pass {
             color: #16a34a;
-            font-size: 13.5px;
+            font-size: 16px;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -298,7 +299,7 @@
         }
         .sem-status-fail {
             color: #dc2626;
-            font-size: 13.5px;
+            font-size: 16px;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -312,7 +313,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12.5px;
+            font-size: 15px;
             color: #3b82f6;
             margin-bottom: 10px;
             font-weight: 500;
@@ -360,17 +361,17 @@
             align-items: center;
         }
         .gpa-green-box .lbl {
-            font-size: 13.5px;
+            font-size: 17px;
             color: #334155;
             font-weight: 500;
         }
         .gpa-green-box .val {
-            font-size: 23px;
+            font-size: 36px;
             font-weight: 700;
             color: #16a34a;
         }
         .gpa-green-box .grd {
-            font-size: 14.5px;
+            font-size: 17px;
             font-weight: 700;
             color: #1e293b;
         }
@@ -382,9 +383,9 @@
             overflow: hidden;
         }
         .ref-item {
-            padding: 11px 13px;
+            padding: 13px 14px;
             border-bottom: 1px solid #f1f5f9;
-            font-size: 14px;
+            font-size: 17px;
             line-height: 1.5;
             display: flex;
             flex-wrap: wrap;
@@ -411,6 +412,97 @@
             border-radius: 12px;
             font-weight: 500;
         }
+
+
+        /* Level result card (SSC / HSC / BMT / Diploma in Commerce) */
+        .level-result-card {
+            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 130px);
+            border: 1.5px solid #bfdbfe;
+            border-radius: 14px;
+            padding: 20px 16px 16px;
+            box-shadow: 0 4px 15px rgba(30,58,138,0.10);
+            text-align: center;
+        }
+        .level-exam-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e3a8a;
+            letter-spacing: 0.2px;
+        }
+        .level-roll {
+            font-size: 34px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 4px 0 10px;
+            line-height: 1.15;
+        }
+        .level-status-badge {
+            display: inline-block;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 7px 22px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .level-status-badge.pass { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+        .level-status-badge.promoted { background: #fef9c3; color: #a16207; border: 1.5px solid #fde047; }
+        .level-status-badge.fail { background: #ffe4e6; color: #be123c; border: 1.5px solid #fda4af; }
+        .level-gpa-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+        }
+        .level-gpa-box .lbl { font-size: 16px; font-weight: 600; color: #334155; }
+        .level-gpa-box .val { font-size: 40px; font-weight: 800; color: #16a34a; line-height: 1.15; }
+        .level-gpa-box .val small { font-size: 18px; font-weight: 700; color: #64748b; }
+        .level-rows { text-align: left; }
+        .level-row {
+            display: flex;
+            gap: 10px;
+            padding: 10px 4px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 17px;
+            line-height: 1.45;
+        }
+        .level-row .k { flex: 0 0 92px; font-weight: 700; color: #1e3a8a; }
+        .level-row .v { flex: 1; color: #1e293b; font-weight: 500; overflow-wrap: anywhere; }
+        .level-failed-box {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .level-failed-box .lbl { font-size: 16px; font-weight: 700; color: #be123c; margin-bottom: 6px; }
+        .level-failed-codes { display: flex; flex-wrap: wrap; gap: 7px; }
+        .level-failed-code {
+            background: #ffffff;
+            border: 1px solid #fda4af;
+            color: #be123c;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+        .level-msg { font-size: 17px; font-weight: 600; color: #334155; padding: 8px 2px; }
+        body.dark .level-result-card {
+            background: linear-gradient(180deg, #172554 0%, #1e293b 130px);
+            border-color: #334155;
+        }
+        body.dark .level-exam-name { color: #93c5fd; }
+        body.dark .level-roll { color: #f1f5f9; }
+        body.dark .level-gpa-box { background: #052e16; border-color: #14532d; }
+        body.dark .level-gpa-box .lbl { color: #a7f3d0; }
+        body.dark .level-gpa-box .val { color: #4ade80; }
+        body.dark .level-row { border-color: #334155; }
+        body.dark .level-row .k { color: #93c5fd; }
+        body.dark .level-row .v { color: #e2e8f0; }
+        body.dark .level-failed-box { background: #4c0519; border-color: #881337; }
+        body.dark .level-failed-code { background: #1e293b; }
+        body.dark .level-msg { color: #cbd5e1; }
 
         /* Footer Branding */
         .footer {
@@ -2867,24 +2959,40 @@
         const box = document.getElementById("levelResultTop");
         if (type === "diploma") { box.innerHTML = ""; searchRoll(); return; }
         const roll = (document.getElementById("rollInput").value || "").trim();
-        if (!roll) { box.innerHTML = "<p>Please enter a roll number.</p>"; return; }
+        if (!roll) { box.innerHTML = "<p class=\"level-msg\">Please enter a roll number.</p>"; return; }
         document.getElementById("resultWrapper").style.display = "none";
         document.querySelectorAll(".extra-result-wrapper").forEach(function (el) { el.remove(); });
-        box.innerHTML = "<p>Loading results…</p>";
+        box.innerHTML = "<p class=\"level-msg\">Loading results…</p>";
         try {
             const L = await loadLevel(type + year);
             const r = L.db[roll];
-            if (!r) { box.innerHTML = "<p>❌ Roll <strong>" + roll + "</strong> not found in " + year + ".</p>"; return; }
-            const status = ["✅ Passed", "🟡 Promoted (failed in a few subjects)", "❌ Failed"][r[2]];
-            let html = "<div class=\"exam-date-row\"><span>Roll: <strong>" + roll + "</strong> • " + year + "</span></div>"
-                + "<div class=\"exam-date-row\"><span>Status: <strong>" + status + "</strong></span></div>";
-            if (r[3]) html += "<div class=\"exam-date-row\"><span>GPA: <strong>" + r[3] + "</strong> / 5.00</span></div>";
-            if (r[4]) html += "<div class=\"exam-date-row\"><span>Failed subject code(s): <strong>" + r[4].split(";").join(", ") + "</strong></span></div>";
-            html += "<div class=\"exam-date-row\"><span>Trade: " + (L.meta.trades[r[1]] || "-") + "</span></div>"
-                + "<div class=\"exam-date-row\"><span>Institute: " + (L.meta.insts[r[0]] || "-") + "</span></div>";
-            if (r[5]) html += "<div class=\"exam-date-row\"><span>Note: " + r[5] + "</span></div>";
+            if (!r) { box.innerHTML = "<p class=\"level-msg\">❌ Roll <strong>" + esc(roll) + "</strong> not found in " + esc(year) + ".</p>"; return; }
+            const examName = document.getElementById("resultType").selectedOptions[0].textContent;
+            const statusTxt = ["✅ Passed", "🟡 Promoted", "❌ Failed"][r[2]];
+            const statusCls = ["pass", "promoted", "fail"][r[2]];
+            let html = "<div class=\"level-result-card\">"
+                + "<div class=\"level-exam-name\">" + esc(examName) + " • " + esc(year) + "</div>"
+                + "<div class=\"level-roll\">Roll: " + esc(roll) + "</div>"
+                + "<div><span class=\"level-status-badge " + statusCls + "\">" + statusTxt + "</span></div>";
+            if (r[3]) html += "<div class=\"level-gpa-box\"><div class=\"lbl\">GPA</div>"
+                + "<div class=\"val\">" + esc(r[3]) + " <small>/ 5.00</small></div></div>";
+            if (r[4]) {
+                html += "<div class=\"level-failed-box\"><div class=\"lbl\">❌ Failed subject code(s)</div>"
+                    + "<div class=\"level-failed-codes\">"
+                    + r[4].split(";").filter(Boolean).map(function (c) {
+                        return "<span class=\"level-failed-code\">" + esc(c) + "</span>";
+                    }).join("")
+                    + "</div></div>";
+            }
+            html += "<div class=\"level-rows\">"
+                + "<div class=\"level-row\"><span class=\"k\">🎓 Trade</span><span class=\"v\">" + esc(L.meta.trades[r[1]] || "-") + "</span></div>"
+                + "<div class=\"level-row\"><span class=\"k\">🏛️ Institute</span><span class=\"v\">" + esc(L.meta.insts[r[0]] || "-") + "</span></div>"
+                + "<div class=\"level-row\"><span class=\"k\">📅 Year</span><span class=\"v\">" + esc(year) + "</span></div>";
+            if (r[5]) html += "<div class=\"level-row\"><span class=\"k\">⚠️ Note</span><span class=\"v\">" + esc(r[5]) + "</span></div>";
+            html += "</div></div>";
             box.innerHTML = html;
-        } catch (e) { box.innerHTML = "<p>Could not load data. Please check your internet and try again.</p>"; }
+            box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (e) { box.innerHTML = "<p class=\"level-msg\">Could not load data. Please check your internet and try again.</p>"; }
     }
     onResultTypeChange();
 </script>

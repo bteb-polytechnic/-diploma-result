@@ -1,7 +1,7 @@
 // BTEB Results Zone service worker: offline support for the app shell + data.
 // Navigation / index.html: network-first (always fresh after updates).
 // Data chunks, icons, manifest: cache-first (large, versioned by deploy).
-const CACHE = "bteb-rz-v4";
+const CACHE = "bteb-rz-v5";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", function (event) {
