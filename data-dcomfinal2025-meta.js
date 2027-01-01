@@ -1,0 +1,1 @@
+window.__BTEB_META_DCOMFINAL2025={"name": "dcomfinal2025", "count": 266, "insts": ["18054", "50047", "50064", "65040", "65041", "65052", "65057"], "trades": ["18-Accounting", "19-Shorthand"], "chunks": 1};
